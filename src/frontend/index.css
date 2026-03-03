@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* System font stack — premium feel without external fonts */
+/* Display: use system UI fonts with tight tracking for the brand aesthetic */
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Deal Theory Design Tokens - OKLCH values (L C H) */
+    /* Primary background: #0f0f0f matte black */
+    --background: 0.07 0 0;
+    /* Foreground: white */
+    --foreground: 0.985 0 0;
+    /* Card: #1a1a1a */
+    --card: 0.13 0 0;
+    --card-foreground: 0.985 0 0;
+    /* Popover */
+    --popover: 0.15 0 0;
+    --popover-foreground: 0.985 0 0;
+    /* Primary: Gold #f5b642 → OKLCH ~0.78 0.17 75 */
+    --primary: 0.78 0.17 75;
+    --primary-foreground: 0.07 0 0;
+    /* Secondary: dark surface */
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.985 0 0;
+    /* Muted */
+    --muted: 0.18 0 0;
+    --muted-foreground: 0.62 0 0;
+    /* Accent: gold tint */
+    --accent: 0.2 0.03 75;
+    --accent-foreground: 0.78 0.17 75;
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    /* Border: #2a2a2a */
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.78 0.17 75;
+
+    /* Chart colors */
+    --chart-1: 0.78 0.17 75;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.1 0 0;
+    --sidebar-foreground: 0.985 0 0;
+    --sidebar-primary: 0.78 0.17 75;
+    --sidebar-primary-foreground: 0.07 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 0.985 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.78 0.17 75;
+
+    /* Custom Deal Theory tokens */
+    --gold: #f5b642;
+    --gold-glow: rgba(245, 182, 66, 0.3);
+    --gold-glow-sm: rgba(245, 182, 66, 0.15);
+    --gold-glow-lg: rgba(245, 182, 66, 0.45);
+    --surface: #1a1a1a;
+    --surface-raised: #222222;
+    --border-subtle: #2a2a2a;
+    --text-muted: #a0a0a0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .font-body {
+    font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+
+  .gold-text {
+    color: var(--gold);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 12px var(--gold-glow);
+  }
+
+  .gold-glow-hover:hover {
+    box-shadow: 0 0 18px var(--gold-glow);
+    transform: translateY(-2px);
+  }
+
+  .gold-border {
+    border-color: var(--gold);
+  }
+
+  .card-surface {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .card-surface-raised {
+    background-color: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .gold-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .gold-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--gold);
+    border-radius: 2px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .hero-glow {
+    background: radial-gradient(
+      ellipse 80% 60% at 50% 50%,
+      rgba(245, 182, 66, 0.1) 0%,
+      rgba(245, 182, 66, 0.04) 40%,
+      transparent 70%
+    );
+  }
+}
+
+/* Product card hover */
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px var(--gold-glow-sm), 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* Blog card hover */
+.blog-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.blog-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+
+/* Gold button */
+.btn-gold {
+  background-color: var(--gold);
+  color: #0f0f0f;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+.btn-gold:hover {
+  background-color: #ffc45a;
+  box-shadow: 0 0 20px var(--gold-glow);
+  transform: translateY(-1px);
+}
+
+/* Gold outline button */
+.btn-gold-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.btn-gold-outline:hover {
+  background-color: rgba(245, 182, 66, 0.1);
+  box-shadow: 0 0 16px var(--gold-glow-sm);
+  transform: translateY(-1px);
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #1a1a1a 25%,
+    #252525 50%,
+    #1a1a1a 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Admin table styles */
+.admin-table th {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Rich text blog content styles */
+.blog-content h1,
+.blog-content h2,
+.blog-content h3 {
+  color: var(--gold);
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 800;
+  margin: 1.5rem 0 0.75rem;
+}
+.blog-content a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.blog-content img {
+  width: 100%;
+  border-radius: 0.5rem;
+  margin: 1.5rem 0;
+}
+.blog-content p {
+  line-height: 1.75;
+  color: #d4d4d4;
+  margin: 0 0 1rem;
+}
+.blog-content ul,
+.blog-content ol {
+  padding-left: 1.5rem;
+  margin: 0 0 1rem;
+  color: #d4d4d4;
+}
+.blog-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0f0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
